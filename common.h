@@ -15,23 +15,37 @@
 
 
 #ifndef NOT_USER_COLOR
-// RL_PROMPT_START_IGNORE RL_PROMPT_END_IGNORE
-#define ANSI_COLOR_RED     "\001\x1b[31m\002"
-#define ANSI_COLOR_GREEN   "\001\x1b[32m\002"
-#define ANSI_COLOR_YELLOW  "\001\x1b[33m\002"
-#define ANSI_COLOR_BLUE    "\001\x1b[34m\002"
-#define ANSI_COLOR_MAGENTA "\001\x1b[35m\002"
-#define ANSI_COLOR_CYAN    "\001\x1b[36m\002"
+// Use \001 and \002 (RL_PROMPT_START_IGNORE and RL_PROMPT_END_IGNORE) to wrap ANSI escape sequences
+// This tells readline to ignore these characters when calculating prompt length
+// Works on both Linux (GNU readline) and macOS (libedit/readline)
+// Note: RL_PROMPT_START_IGNORE and RL_PROMPT_END_IGNORE are char constants, so we use string literals
+#define ANSI_COLOR_RED     "\001\033[0;31m\002"
+#define ANSI_COLOR_GREEN   "\001\033[0;32m\002"
+#define ANSI_COLOR_YELLOW  "\001\033[0;33m\002"
+#define ANSI_COLOR_BLUE    "\001\033[0;34m\002"
+#define ANSI_COLOR_MAGENTA "\001\033[0;35m\002"
+#define ANSI_COLOR_CYAN    "\001\033[0;36m\002"
 
-#define ANSI_COLOR_BOLD         "\001\x1b[1m\002"
-#define ANSI_COLOR_RED_BOLD     "\001\x1b[31;1m\002"
-#define ANSI_COLOR_GREEN_BOLD   "\001\x1b[32;1m\002"
-#define ANSI_COLOR_YELLOW_BOLD  "\001\x1b[33;1m\002"
-#define ANSI_COLOR_BLUE_BOLD    "\001\x1b[34;1m\002"
-#define ANSI_COLOR_MAGENTA_BOLD "\001\x1b[35;1m\002"
-#define ANSI_COLOR_CYAN_BOLD    "\001\x1b[36;1m\002"
+#define ANSI_COLOR_BOLD         "\001\033[1m\002"
+#define ANSI_COLOR_RED_BOLD     "\001\033[1;31m\002"
+#define ANSI_COLOR_GREEN_BOLD   "\001\033[1;32m\002"
+#define ANSI_COLOR_YELLOW_BOLD  "\001\033[1;33m\002"
+#define ANSI_COLOR_BLUE_BOLD    "\001\033[1;34m\002"
+#define ANSI_COLOR_MAGENTA_BOLD "\001\033[1;35m\002"
+#define ANSI_COLOR_CYAN_BOLD    "\001\033[1;36m\002"
 
-#define ANSI_COLOR_RESET   "\001\x1b[0m\001"
+#define ANSI_COLOR_RESET   "\001\033[0m\002"
+
+/* Color array for per-host output cycling */
+static const char *HOST_COLORS[] = {
+    ANSI_COLOR_GREEN,
+    ANSI_COLOR_YELLOW,
+    ANSI_COLOR_BLUE,
+    ANSI_COLOR_MAGENTA,
+    ANSI_COLOR_CYAN
+};
+#define HOST_COLORS_COUNT 5
+
 #else
 #define ANSI_COLOR_RED
 #define ANSI_COLOR_GREEN

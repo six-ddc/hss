@@ -1,4 +1,5 @@
 #include "common.h"
+#include <ctype.h>
 #include "sstring.h"
 
 #define STRING_MAX_PREALLOC (1024*1024)

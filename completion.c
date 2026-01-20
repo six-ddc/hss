@@ -34,10 +34,14 @@ filepath_generator(const char *text, int state) {
             list_index++;
             if (strncmp(name, text, len) == 0) {
                 if (name[strlen(name) - 1] == '/') {
-                    /* default space will not be appended if the matched path is directory */
+                    /* avoid appending space for directories when supported */
+#if defined(RL_READLINE_VERSION) && (RL_READLINE_VERSION >= 0x0500)
                     rl_completion_suppress_append = 1;
+#endif
                 } else {
+#if defined(RL_READLINE_VERSION) && (RL_READLINE_VERSION >= 0x0500)
                     rl_completion_suppress_append = 0;
+#endif
                 }
                 return name;
             }

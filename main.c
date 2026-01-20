@@ -67,7 +67,17 @@ update_completion_function() {
 static char *
 gets_interactive() {
     char *line;
+    int rows = 0;
+    int cols = 0;
+
+#if defined(RL_READLINE_VERSION) && (RL_READLINE_VERSION >= 0x0600)
     rl_reset_screen_size();
+#else
+    rl_get_screen_size(&rows, &cols);
+    if (rows > 0 && cols > 0) {
+        rl_set_screen_size(rows, cols);
+    }
+#endif
 
     sigint_interrupt_enabled = true;
     line = readline(get_prompt());
@@ -167,7 +177,7 @@ parse_opts(int argc, char **argv) {
                 usage(NULL);
                 break;
             case 'i':
-                rl_editing_mode = 0;
+                rl_variable_bind("editing-mode", "vi");
                 break;
             case 'f':
                 add_hostfile(optarg);
@@ -278,7 +288,7 @@ main(int argc, char **argv) {
             }
             exec_remote_cmd(slots, line, pconfig->concurrency);
         }
-        rl_free(line);
+        free(line);
     }
 
     return 0;
